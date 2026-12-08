@@ -15,7 +15,7 @@
 .foogallery.fg-hover-slide-down .fg-loaded .fg-image-overlay,
 .foogallery.fg-hover-slide-left .fg-loaded .fg-image-overlay,
 .foogallery.fg-hover-slide-right .fg-loaded .fg-image-overlay,
-.foogallery.fg-hover-push .fg-loaded .fg-thumb,
+.foogallery.fg-hover-push .fg-loaded :is(.fg-image-wrap, .fg-image-overlay),
 .foogallery.fg-hover-colorize .fg-loaded .fg-image-overlay,
 .foogallery.fg-hover-grayscale .fg-loaded .fg-image-overlay,
 .foogallery.fg-hover-scale .fg-item.fg-loaded,

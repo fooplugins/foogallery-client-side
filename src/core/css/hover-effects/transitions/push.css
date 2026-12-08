@@ -9,17 +9,15 @@
 	visibility: visible;
 	opacity: 1;
 }
-.foogallery.fg-hover-push .fg-loaded .fg-thumb,
+.foogallery.fg-hover-push .fg-loaded :is(.fg-image-wrap, .fg-image-overlay),
 .foogallery.fg-caption-hover.fg-hover-push .fg-loaded .fg-caption {
 	transition-property: transform;
 }
-.foogallery.fg-caption-hover.fg-hover-push .fg-loaded .fg-item-inner:hover .fg-caption,
-.foogallery.fg-caption-hover.fg-hover-push .fg-loaded .fg-item-inner:focus-within .fg-caption {
-	transform: translateY(0);
+.foogallery.fg-hover-push .fg-loaded .fg-item-inner:is(:hover, :focus-within) .fg-image-overlay,
+.foogallery.fg-caption-hover.fg-hover-push .fg-loaded .fg-item-inner:is(:hover, :focus-within) .fg-caption {
+	transform: translateX(0);
 }
-.foogallery.fg-hover-push .fg-loaded .fg-item-inner:hover .fg-thumb,
-.foogallery.fg-caption-hover.fg-hover-push .fg-loaded .fg-item-inner:hover .fg-thumb,
-.foogallery.fg-hover-push .fg-loaded .fg-item-inner .fg-thumb:focus,
-.foogallery.fg-caption-hover.fg-hover-push .fg-loaded .fg-item-inner .fg-thumb:focus {
+/* Keep the thumbnail link in place while its image slides away. */
+.foogallery.fg-hover-push .fg-loaded .fg-item-inner:is(:hover, :focus-within) .fg-image-wrap {
 	transform: translateX(-100%);
 }
