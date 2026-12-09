@@ -22,19 +22,19 @@
     "bootstrap": "3.4.1",
     "foo-utils": "1.0.0",
     "foodoc": "0.0.9",
-    "grunt": "1.5.3",
+    "grunt": "1.6.3",
     "grunt-contrib-clean": "2.0.0",
     "grunt-contrib-concat": "2.0.0",
     "grunt-contrib-copy": "1.0.0",
     "grunt-contrib-cssmin": "4.0.0",
     "grunt-contrib-uglify": "5.2.1",
     "grunt-jsdoc": "2.4.1",
-    "local-web-server": "5.1.0",
+    "local-web-server": "5.4.2",
     "sharp": "^0.35.5"
   },
   "dependencies": {
     "jquery": "3.6.0",
     "masonry-layout": "4.2.2",
-    "npm": "8.11.0"
+    "npm": "12.2.3"
   }
 }
