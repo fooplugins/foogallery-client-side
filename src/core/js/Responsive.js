@@ -20,6 +20,21 @@
 		}
 	}
 
+	function restoreThumbnailFocus(template, id) {
+		if (!id || !(template instanceof _.Template)) return;
+		var target = template.items.find(template.items.all(), function(item){ return item.id === id; });
+		if (!target || !target.isAttached) return;
+		function focus() {
+			if (target.isAttached && !target.isDestroyed && document.activeElement === document.body) {
+				target.$anchor.get(0)?.focus({ preventScroll: true });
+			}
+		}
+		target.load().done(function(){
+			// Let the browser paint the start of the visibility transition before focusing.
+			requestAnimationFrame(function(){ requestAnimationFrame(focus); });
+		});
+	}
+
 	function refreshGallery(element) {
 		var $element = $(element),
 			current = $element.data(_.DATA_TEMPLATE),
@@ -60,6 +75,12 @@
 			return;
 		}
 
+		// Closing a modal can return focus to a thumbnail just before this rebuild.
+		// Keep its identity, not the DOM node that is about to be detached.
+		var active = element.ownerDocument?.activeElement;
+		var focusId = active && element.contains(active) && active.matches(".fg-thumb")
+			? $(active).closest(".fg-item").data(_.DATA_ITEM)?.id : null;
+
 		// Restore runtime selection before the replacement's initial state is applied.
 		// Do not rely on URL state (usually disabled), or retain destroyed Item objects.
 		var selection = panel instanceof _.Panel && panel.isAttached && panel.isInline
@@ -77,12 +98,13 @@
 				value.page = selection.page;
 				value.item = template.items.find(template.items.all(), function(item){ return item.id === itemId; });
 			}
-			_.init(selection ? { on: { "before-state.mobileRefresh": restore } } : {}, $element).always(function(){
+			_.init(selection ? { on: { "before-state.mobileRefresh": restore } } : {}, $element).always(function(template){
 				if (requested !== state.requested) {
 					run();
 					return;
 				}
 				$element.removeData(refreshData);
+				restoreThumbnailFocus(template, focusId);
 			});
 		}
 
