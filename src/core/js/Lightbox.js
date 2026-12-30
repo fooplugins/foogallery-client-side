@@ -4,7 +4,9 @@
         construct: function (template, options) {
             var self = this;
             self._super(template, options);
+            self._opener = null;
             if (self.opt.enabled && (self.tmpl instanceof _.Template) && !(self.tmpl.destroying || self.tmpl.destroyed)) {
+                self.on("closed", self.onClosed, self);
                 self.tmpl.on({
                     "after-state": self.onAfterState,
                     "anchor-click-item": self.onAnchorClickItem,
@@ -16,13 +18,25 @@
             if (!item.noLightbox){
                 e.preventDefault();
                 try {
+                    // Keep the original trigger across slide changes. A deep link has no opener.
+                    var opener = !this.isAttached && item.$anchor && item.$anchor.get(0);
                     this.open(item);
+                    if (opener && this.isAttached) this._opener = opener;
                 } catch( err ) {
                     console.error( err );
                 }
             }
         },
+        onClosed: function(){
+            var opener = this._opener;
+            this._opener = null;
+            // The dialog has detached and released its scroll lock. Respect any new focus.
+            if (opener && opener.isConnected && document.activeElement === document.body){
+                opener.focus({ preventScroll: true });
+            }
+        },
         onDestroyedTemplate: function(){
+            this._opener = null;
             this.destroy();
         },
         onAfterState: function(e, state){

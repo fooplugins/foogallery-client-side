@@ -449,6 +449,7 @@
             if (self.destroying) return false;
 			self.initializing = false;
 			self.initialized = true;
+			self.$el.removeClass("fg-no-js");
 			/**
 			 * @summary Raised after the template is fully initialized and is ready to be interacted with.
 			 * @event FooGallery.Template~"ready.foogallery"

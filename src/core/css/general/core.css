@@ -38,6 +38,22 @@
 	border: solid 0 transparent;
 }
 
+/* Keep server-rendered thumbnails usable until the gallery takes over. */
+.foogallery.fg-no-js .fg-item:is(.fg-loading, .fg-idle:has(noscript > .fg-image)) .fg-item-inner {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+.foogallery.fg-no-js .fg-loading .fg-loader {
+	visibility: hidden;
+	opacity: 0;
+}
+/* Legacy lazy loading keeps a placeholder beside the non-scripted image. */
+.foogallery.fg-no-js .fg-idle .fg-image[data-src-fg]:has(+ noscript > .fg-image) {
+	display: none;
+}
+
 .foogallery .fg-item.fg-error:before {
 	content: "";
 	display: block;
